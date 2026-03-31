@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Smart College Transport</string>
+    <string name="login">Login</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="admin_dashboard">Admin Dashboard</string>
+    <string name="user_dashboard">User Dashboard</string>
+    <string name="manage_routes">Manage Routes</string>
+    <string name="manage_users">Manage Users</string>
+    <string name="operations_alerts">Operations Alerts</string>
+    <string name="logout">Logout</string>
+    <string name="from">From</string>
+    <string name="to">To</string>
+    <string name="search_buses">Search Buses</string>
+    <string name="track_bus">Track Bus</string>
+    <string name="bus_number">Bus Number</string>
+    <string name="time">Time</string>
+    <string name="route">Route</string>
+    <string name="add_route">Add Route</string>
+    <string name="edit_route">Edit Route</string>
+    <string name="delete_route">Delete Route</string>
+    <string name="overspeeding">Overspeeding</string>
+    <string name="route_deviation">Route Deviation</string>
+    <string name="prolonged_stop">Prolonged Stop</string>
+    <string name="alert_details">Alert Details</string>
+    <string name="location">Location</string>
+    <string name="timestamp">Timestamp</string>
+    <string name="filter_by_bus">Filter by Bus</string>
+    <string name="filter_by_alert_type">Filter by Alert Type</string>
+    <string name="no_buses_found">No buses found for this route</string>
+    <string name="loading">Loading...</string>
+    <string name="error_occurred">An error occurred</string>
+    <string name="invalid_credentials">Invalid email or password</string>
+    <string name="login_successful">Login successful</string>
+</resources>

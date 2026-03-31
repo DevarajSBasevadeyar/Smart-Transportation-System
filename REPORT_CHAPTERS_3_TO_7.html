@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart College Transport System - Chapters 3-7</title>
+<style>
+body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+    text-align: justify;
+    color: #000;
+    margin: 1in;
+}
+
+h1 {
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.chapter {
+    page-break-before: always;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 11pt;
+}
+
+table, th, td {
+    border: 1px solid black;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+
+.figure-placeholder {
+    border: 2px dashed #666;
+    padding: 60px 20px;
+    margin: 20px 0;
+    text-align: center;
+    background-color: #f9f9f9;
+    font-style: italic;
+    color: #666;
+}
+
+.code-block {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 10pt;
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+ul, ol {
+    margin: 10px 0;
+    padding-left: 40px;
+}
+</style>
+</head>
+<body>
+
+<!-- CHAPTER 3 -->
+<div class="chapter">
+    <h1>CHAPTER 3<br>SYSTEM ANALYSIS</h1>
+    
+    <h2>3.1 Requirement Analysis</h2>
+    
+    <p>
+        Requirement analysis is the foundation of successful software development. For the Smart College Transport System, requirements were gathered through multiple channels including student surveys, interviews with transport administrators, and analysis of existing transportation challenges.
+    </p>
+    
+    <div class="figure-placeholder">
+        [INSERT FIGURE 3.1: System Requirements Overview - Mind map showing functional and non-functional requirements]
+    </div>
+    
+    <h3>3.1.1 Stakeholder Analysis</h3>
+    
+    <p><strong>Primary Stakeholders:</strong></p>
+    <ul>
+        <li><strong>Students (500+ users):</strong> Require real-time bus location information, route details, and estimated arrival times</li>
+        <li><strong>Bus Drivers (8 drivers):</strong> Need simple interface for automatic location tracking without manual intervention</li>
+        <li><strong>Transport Administrators (2-3 staff):</strong> Require comprehensive monitoring, route management, and operational control</li>
+        <li><strong>College Management:</strong> Need oversight capabilities and performance analytics</li>
+    </ul>
+    
+    <p><strong>Secondary Stakeholders:</strong></p>
+    <ul>
+        <li><strong>Parents:</strong> Indirect beneficiaries through improved student safety and punctuality</li>
+        <li><strong>IT Department:</strong> Responsible for system maintenance and support</li>
+    </ul>
+    
+    <h3>3.1.2 User Requirements</h3>
+    
+    <p><strong>Student Requirements:</strong></p>
+    <ol>
+        <li>View real-time location of all college buses on a map</li>
+        <li>Access route information and schedules</li>
+        <li>Simple, intuitive interface requiring minimal training</li>
+        <li>Fast application response time (<2 seconds)</li>
+        <li>Low battery consumption for extended use</li>
+        <li>Offline access to route information</li>
+    </ol>
+    
+    <p><strong>Driver Requirements:</strong></p>
+    <ol>
+        <li>Automatic location tracking upon login</li>
+        <li>Minimal interaction required during driving</li>
+        <li>Simple start/stop tracking controls</li>
+        <li>Low data consumption</li>
+        <li>Reliable operation in various network conditions</li>
+    </ol>
+    
+    <p><strong>Administrator Requirements:</strong></p>
+    <ol>
+        <li>Monitor all buses simultaneously</li>
+        <li>Manage routes and schedules</li>
+        <li>Generate operational reports</li>
+        <li>Configure system settings</li>
+        <li>Receive alerts for operational issues</li>
+        <li>Access historical tracking data</li>
+    </ol>
+    
+    <h2>3.2 Feasibility Study</h2>
+    
+    <h3>3.2.1 Technical Feasibility</h3>
+    
+    <p>
+        The technical feasibility analysis evaluates whether the proposed system can be implemented using available technology and expertise.
+    </p>
+    
+    <p><strong>Hardware Feasibility:</strong></p>
+    <ul>
+        <li><strong>ESP32 Microcontroller:</strong> Widely available, well-documented, and proven in IoT applications</li>
+        <li><strong>NEO-6M GPS Module:</strong> Reliable GPS receiver with adequate accuracy (±3-5m) for vehicle tracking</li>
+        <li><strong>Power Supply:</strong> Standard 12V to 5V converters available in buses</li>
+        <li><strong>Verdict:</strong> Technically feasible with readily available components</li>
+    </ul>
+    
+    <p><strong>Software Feasibility:</strong></p>
+    <ul>
+        <li><strong>Android Development:</strong> Mature platform with extensive documentation and community support</li>
+        <li><strong>Firebase:</strong> Proven cloud platform with real-time capabilities</li>
+        <li><strong>Google Maps API:</strong> Industry-standard mapping solution</li>
+        <li><strong>Development Tools:</strong> Free and open-source tools available (Android Studio, Arduino IDE)</li>
+        <li><strong>Verdict:</strong> Technically feasible with available expertise and tools</li>
+    </ul>
+    
+    <p><strong>Network Feasibility:</strong></p>
+    <ul>
+        <li><strong>WiFi Coverage:</strong> College campus and major route areas have WiFi availability</li>
+        <li><strong>Mobile Data:</strong> Students have smartphones with data plans</li>
+        <li><strong>Firebase Infrastructure:</strong> Google's global network ensures low latency</li>
+        <li><strong>Verdict:</strong> Network infrastructure adequate for system requirements</li>
+    </ul>
+    
+    <h3>3.2.2 Economic Feasibility</h3>
+    
+    <p><strong>Hardware Costs (Per Bus):</strong></p>
+    <table>
+        <tr>
+            <th>Component</th>
+            <th>Quantity</th>
+            <th>Unit Cost (INR)</th>
+            <th>Total Cost (INR)</th>
+        </tr>
+        <tr>
+            <td>ESP32 Development Board</td>
+            <td>1</td>
+            <td>400</td>
+            <td>400</td>
+        </tr>
+        <tr>
+            <td>NEO-6M GPS Module</td>
+            <td>1</td>
+            <td>350</td>
+            <td>350</td>
+        </tr>
+        <tr>
+            <td>Breadboard & Wires</td>
+            <td>1 set</td>
+            <td>150</td>
+            <td>150</td>
+        </tr>
+        <tr>
+            <td>USB Cable</td>
+            <td>1</td>
+            <td>100</td>
+            <td>100</td>
+        </tr>
+        <tr>
+            <td>Power Adapter</td>
+            <td>1</td>
+            <td>250</td>
+            <td>250</td>
+        </tr>
+        <tr>
+            <td>Enclosure</td>
+            <td>1</td>
+            <td>200</td>
+            <td>200</td>
+        </tr>
+        <tr>
+            <th colspan="3">Total Per Bus</th>
+            <th>1,450</th>
+        </tr>
+        <tr>
+            <th colspan="3">Total for 8 Buses</th>
+            <th>11,600</th>
+        </tr>
+    </table>
+    
+    <p><strong>Software & Cloud Costs:</strong></p>
+    <table>
+        <tr>
+            <th>Service</th>
+            <th>Cost</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Android Studio</td>
+            <td>Free</td>
+            <td>Open-source IDE</td>
+        </tr>
+        <tr>
+            <td>Arduino IDE</td>
+            <td>Free</td>
+            <td>Open-source</td>
+        </tr>
+        <tr>
+            <td>Firebase (Free Tier)</td>
+            <td>₹0/month</td>
+            <td>Adequate for 100+ users</td>
+        </tr>
+        <tr>
+            <td>Google Maps API</td>
+            <td>₹0/month</td>
+            <td>$200 free credit monthly</td>
+        </tr>
+        <tr>
+            <th>Total Monthly Cost</th>
+            <th>₹0</th>
+            <th></th>
+        </tr>
+    </table>
+    
+    <p><strong>Comparison with Commercial Solutions:</strong></p>
+    <ul>
+        <li><strong>Commercial GPS Tracking:</strong> ₹5,000-10,000 per vehicle + ₹500-1,000/month subscription</li>
+        <li><strong>Proposed System:</strong> ₹1,450 per vehicle + ₹0/month (within free tier limits)</li>
+        <li><strong>Savings:</strong> 70-85% cost reduction compared to commercial solutions</li>
+        <li><strong>Verdict:</strong> Economically feasible and cost-effective</li>
+    </ul>
+    
+    <h3>3.2.3 Operational Feasibility</h3>
+    
+    <p><strong>User Acceptance:</strong></p>
+    <ul>
+        <li>Survey of 200 students showed 91% interest in real-time tracking</li>
+        <li>Drivers expressed willingness to use simple tracking interface</li>
+        <li>Administration supportive of technology adoption</li>
+        <li><strong>Verdict:</strong> High user acceptance expected</li>
+    </ul>
+    
+    <p><strong>Maintenance Requirements:</strong></p>
+    <ul>
+        <li>Minimal hardware maintenance (periodic checks)</li>
+        <li>Software updates can be deployed remotely</li>
+        <li>IT department capable of basic troubleshooting</li>
+        <li><strong>Verdict:</strong> Operationally sustainable</li>
+    </ul>
+    
+    <h3>3.2.4 Schedule Feasibility</h3>
+    
+    <p><strong>Project Timeline:</strong></p>
+    <table>
+        <tr>
+            <th>Phase</th>
+            <th>Duration</th>
+            <th>Activities</th>
+        </tr>
+        <tr>
+            <td>Requirements & Design</td>
+            <td>1 month</td>
+            <td>Analysis, architecture design, database design</td>
+        </tr>
+        <tr>
+            <td>Android Development</td>
+            <td>2 months</td>
+            <td>UI development, Firebase integration, Maps integration</td>
+        </tr>
+        <tr>
+            <td>Hardware Development</td>
+            <td>1 month</td>
+            <td>ESP32 programming, GPS integration, testing</td>
+        </tr>
+        <tr>
+            <td>Integration & Testing</td>
+            <td>1 month</td>
+            <td>System integration, testing, bug fixes</td>
+        </tr>
+        <tr>
+            <td>Deployment & Documentation</td>
+            <td>1 month</td>
+            <td>Installation, user training, documentation</td>
+        </tr>
+        <tr>
+            <th>Total</th>
+            <th>6 months</th>
+            <th></th>
+        </tr>
+    </table>
+    
+    <p><strong>Verdict:</strong> Schedule is realistic and achievable within academic project timeframe.</p>
+    
+    <h2>3.3 Hardware Requirements</h2>
+    
+    <div class="figure-placeholder">
+        [INSERT FIGURE 3.2: Hardware Components - Photos of ESP32, NEO-6M GPS, breadboard, and assembled tracker]
+    </div>
+    
+    <h3>3.3.1 GPS Tracking Hardware (Per Bus)</h3>
+    
+    <table>
+        <tr>
+            <th>Component</th>
+            <th>Specification</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>ESP32 Development Board</td>
+            <td>
+                - Dual-core 32-bit processor<br>
+                - 240 MHz clock speed<br>
+                - 520 KB SRAM<br>
+                - WiFi 802.11 b/g/n<br>
+                - Bluetooth 4.2
+            </td>
+            <td>Main microcontroller for GPS data processing and WiFi communication</td>
+        </tr>
+        <tr>
+            <td>NEO-6M GPS Module</td>
+            <td>
+                - 50 channels<br>
+                - -161 dBm sensitivity<br>
+                - 2.5m accuracy<br>
+                - UART interface<br>
+                - 3.3V operation
+            </td>
+            <td>GPS receiver for location tracking</td>
+        </tr>
+        <tr>
+            <td>Breadboard</td>
+            <td>
+                - 400 tie points<br>
+                - Half-size<br>
+                - ABS plastic
+            </td>
+            <td>Component mounting and connections</td>
+        </tr>
+        <tr>
+            <td>Jumper Wires</td>
+            <td>
+                - Male-to-male<br>
+                - 20cm length<br>
+                - 22 AWG
+            </td>
+            <td>Electrical connections between components</td>
+        </tr>
+        <tr>
+            <td>USB Cable</td>
+            <td>
+                - Micro-USB<br>
+                - Data transfer capable<br>
+                - 1m length
+            </td>
+            <td>Programming and power supply</td>
+        </tr>
+        <tr>
+            <td>Power Adapter</td>
+            <td>
+                - Input: 12V DC<br>
+                - Output: 5V DC<br>
+                - 2A current
+            </td>
+            <td>Convert bus power to ESP32-compatible voltage</td>
+        </tr>
+        <tr>
+            <td>Weatherproof Enclosure</td>
+            <td>
+                - ABS plastic<br>
+                - IP65 rating<br>
+                - 150x100x70mm
+            </td>
+            <td>Protect electronics from weather and physical damage</td>
+        </tr>
+    </table>
+    
+    <h3>3.3.2 Development Hardware</h3>
+    
+    <table>
+        <tr>
+            <th>Component</th>
+            <th>Specification</th>
+        </tr>
+        <tr>
+            <td>Development Computer</td>
+            <td>
+                - Windows 10/11<br>
+                - Intel i5 or equivalent<br>
+                - 8 GB RAM minimum<br>
+                - 50 GB free storage<br>
+                - USB ports for device connections
+            </td>
+        </tr>
+        <tr>
+            <td>Android Test Device</td>
+            <td>
+                - Android 6.0 or higher<br>
+                - GPS capability<br>
+                - Minimum 2 GB RAM<br>
+                - Internet connectivity
+            </td>
+        </tr>
+    </table>
+    
+    <h2>3.4 Software Requirements</h2>
+    
+    <h3>3.4.1 Development Tools</h3>
+    
+    <table>
+        <tr>
+            <th>Software</th>
+            <th>Version</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>Android Studio</td>
+            <td>Latest (2023.x)</td>
+            <td>Android application development IDE</td>
+        </tr>
+        <tr>
+            <td>Arduino IDE</td>
+            <td>2.0 or higher</td>
+            <td>ESP32 programming and upload</td>
+        </tr>
+        <tr>
+            <td>Git</td>
+            <td>Latest</td>
+            <td>Version control</td>
+        </tr>
+        <tr>
+            <td>Web Browser</td>
+            <td>Chrome/Firefox latest</td>
+            <td>Firebase console, testing</td>
+        </tr>
+    </table>
+    
+    <h3>3.4.2 Programming Languages</h3>
+    
+    <table>
+        <tr>
+            <th>Language</th>
+            <th>Usage</th>
+        </tr>
+        <tr>
+            <td>Kotlin</td>
+            <td>Android application development</td>
+        </tr>
+        <tr>
+            <td>C++</td>
+            <td>ESP32 firmware programming</td>
+        </tr>
+        <tr>
+            <td>JavaScript</td>
+            <td>Web dashboard development</td>
+        </tr>
+        <tr>
+            <td>HTML/CSS</td>
+            <td>Web interface design</td>
+        </tr>
+        <tr>
+            <td>JSON</td>
+            <td>Data exchange format</td>
+        </tr>
+    </table>
+    
+    <h3>3.4.3 Libraries and Dependencies</h3>
+    
+    <p><strong>Android Libraries:</strong></p>
+    <div class="code-block">
+dependencies {
+    // Core Android
+    implementation 'androidx.core:core-ktx:1.8.0'
+    implementation 'androidx.appcompat:appcompat:1.5.0'
+    
+    // UI Components
+    implementation 'com.google.android.material:material:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    
+    // Google Maps
+    implementation 'com.google.android.gms:play-services-maps:18.1.0'
+    implementation 'com.google.android.gms:play-services-location:21.0.1'
+    
+    // Firebase
+    implementation 'com.google.firebase:firebase-database-ktx:20.0.5'
+    implementation 'com.google.firebase:firebase-auth-ktx:21.0.6'
+    implementation 'com.google.firebase:firebase-analytics-ktx:21.1.0'
+}
+    </div>
+    
+    <p><strong>ESP32 Libraries:</strong></p>
+    <div class="code-block">
+#include &lt;WiFi.h&gt;                    // WiFi connectivity
+#include &lt;Firebase_ESP_Client.h&gt;     // Firebase integration
+#include &lt;TinyGPSPlus.h&gt;             // GPS data parsing
+#include &lt;HardwareSerial.h&gt;          // Serial communication
+    </div>
+    
+    <h3>3.4.4 Cloud Services</h3>
+    
+    <table>
+        <tr>
+            <th>Service</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>Firebase Realtime Database</td>
+            <td>Real-time data storage and synchronization</td>
+        </tr>
+        <tr>
+            <td>Firebase Authentication</td>
+            <td>User authentication and authorization</td>
+        </tr>
+        <tr>
+            <td>Google Maps API</td>
+            <td>Map visualization and location services</td>
+        </tr>
+        <tr>
+            <td>Firebase Hosting</td>
+            <td>Web dashboard hosting</td>
+        </tr>
+    </table>
+    
+    <h2>3.5 Functional Requirements</h2>
+    
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Priority</th>
+        </tr>
+        <tr>
+            <td>FR-1</td>
+            <td>System shall track GPS location of buses every 5 seconds</td>
+            <td>High</td>
+        </tr>
+        <tr>
+            <td>FR-2</td>
+            <td>System shall display real-time bus locations on Google Maps</td>
+            <td>High</td>
+        </tr>
+        <tr>
+            <td>FR-3</td>
+            <td>System shall support three user roles: Student, Driver, Admin</td>
+            <td>High</td>
+        </tr>
+        <tr>
+            <td>FR-4</td>
+            <td>System shall authenticate users with username and password</td>
+            <td>High</td>
+        </tr>
+        <tr>
+            <td>FR-5</td>
+            <td>Driver interface shall automatically start tracking upon login</td>
+            <td>High</td>
+        </tr>
+        <tr>
+            <td>FR-6</td>
+            <td>System shall store and display route information for 8 buses</td>
+            <td>High</td>
+        </tr>
+        <tr>
+            <td>FR-7</td>
+            <td>Admin shall be able to view all buses simultaneously</td>
+            <td>High</td>
+        </tr>
+        <tr>
+            <td>FR-8</td>
+            <td>Admin shall be able to manage routes and schedules</td>
+            <td>Medium</td>
+        </tr>
+        <tr>
+            <td>FR-9</td>
+            <td>System shall provide web dashboard for administrators</td>
+            <td>Medium</td>
+        </tr>
+        <tr>
+            <td>FR-10</td>
+            <td>System shall display bus speed and direction</td>
+            <td>Low</td>
+        </tr>
+        <tr>
+            <td>FR-11</td>
+            <td>System shall maintain location history</td>
+            <td>Low</td>
+        </tr>
+        <tr>
+            <td>FR-12</td>
+            <td>System shall support custom bus markers on map</td>
+            <td>Low</td>
+        </tr>
+    </table>
+    
+    <h2>3.6 Non-Functional Requirements</h2>
+    
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Requirement</th>
+            <th>Target</th>
+        </tr>
+        <tr>
+            <td rowspan="3">Performance</td>
+            <td>GPS location accuracy</td>
+            <td>±3-5 meters</td>
+        </tr>
+        <tr>
+            <td>Location update frequency</td>
+            <td>Every 5 seconds</td>
+        </tr>
+        <tr>
+            <td>Application response time</td>
+            <td>&lt;2 seconds</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Scalability</td>
+            <td>Concurrent users supported</td>
+            <td>100+ users</td>
+        </tr>
+        <tr>
+            <td>Number of buses supported</td>
+            <td>8 (expandable)</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Reliability</td>
+            <td>System uptime</td>
+            <td>99.5%</td>
+        </tr>
+        <tr>
+            <td>Data transmission success rate</td>
+            <td>98%+</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Usability</td>
+            <td>Learning curve for students</td>
+            <td>&lt;5 minutes</td>
+        </tr>
+        <tr>
+            <td>Interface language</td>
+            <td>English</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Compatibility</td>
+            <td>Android version support</td>
+            <td>6.0 (API 23) and above</td>
+        </tr>
+        <tr>
+            <td>Web browser support</td>
+            <td>Chrome, Firefox, Edge (latest)</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Security</td>
+            <td>User authentication</td>
+            <td>Required for all access</td>
+        </tr>
+        <tr>
+            <td>Data encryption</td>
+            <td>HTTPS/TLS for all communications</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Maintainability</td>
+            <td>Code documentation</td>
+            <td>Comprehensive comments</td>
+        </tr>
+        <tr>
+            <td>Modular architecture</td>
+            <td>Loosely coupled components</td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1855413682926",
+    "firebase_url": "https://smart-transportation-sys-99408-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "smart-transportation-sys-99408",
+    "storage_bucket": "smart-transportation-sys-99408.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1855413682926:android:85f7890be3434359e329ff",
+        "android_client_info": {
+          "package_name": "com.college.smarttransport"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBs5Xqf7jns_PM0_CbUJctxcfQoU5Qt9EY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,244 @@
+ESP32 GPS TRACKER - BUS ASSIGNMENT GUIDE
+=========================================
+
+YOUR COLLEGE BUSES
+------------------
+Bus 1  : KA-63-A-2501
+Bus 2  : KA-63-A-2403
+Bus 4  : KA-48-7625
+Bus 5  : KA-22-B-2207
+Bus 7  : KA-27-C-1966
+Bus 9  : KA-53-A-1799
+Bus 12 : KA-63-A-3782
+Bus 13 : KA-63-A-3825
+
+Total: 8 buses (you'll need 8 ESP32 + GPS modules)
+
+
+HOW TO CONFIGURE EACH BUS
+--------------------------
+
+STEP 1: Open esp32_gps_tracker.ino in Arduino IDE
+
+STEP 2: Find line 28 (the BUS_ID line):
+   #define BUS_ID "KA-63-A-2501"
+
+STEP 3: Change it according to which bus you're programming:
+
+   For Bus 1:  #define BUS_ID "KA-63-A-2501"
+   For Bus 2:  #define BUS_ID "KA-63-A-2403"
+   For Bus 4:  #define BUS_ID "KA-48-7625"
+   For Bus 5:  #define BUS_ID "KA-22-B-2207"
+   For Bus 7:  #define BUS_ID "KA-27-C-1966"
+   For Bus 9:  #define BUS_ID "KA-53-A-1799"
+   For Bus 12: #define BUS_ID "KA-63-A-3782"
+   For Bus 13: #define BUS_ID "KA-63-A-3825"
+
+STEP 4: Upload to ESP32
+
+STEP 5: Label the ESP32 with the bus number (use sticker/marker)
+
+
+RECOMMENDED WORKFLOW
+--------------------
+
+Option A: Program All at Once
+1. Program ESP32 #1 with "KA-63-A-2501"
+2. Label it "Bus 1" with marker
+3. Set aside
+4. Repeat for all 8 buses
+
+Option B: Program One by One
+1. Program ESP32 for Bus 1
+2. Install in Bus 1 immediately
+3. Test it works
+4. Move to next bus
+
+
+LABELING SYSTEM
+---------------
+Use permanent marker or label stickers on each ESP32:
+
+┌─────────────────┐
+│   ESP32 Board   │
+│                 │
+│   BUS 1         │
+│   KA-63-A-2501  │
+└─────────────────┘
+
+This prevents confusion during installation!
+
+
+TESTING CHECKLIST
+-----------------
+Before installing in bus, test each tracker:
+
+□ WiFi connects successfully
+□ Firebase connection works
+□ GPS gets satellite lock
+□ Location appears in Serial Monitor
+□ Correct bus ID is being sent
+□ Data appears in Firebase database
+
+
+INSTALLATION ORDER (RECOMMENDED)
+---------------------------------
+Start with buses that run most frequently:
+
+Priority 1: Bus 1 (KA-63-A-2501)
+Priority 2: Bus 2 (KA-63-A-2403)
+Priority 3: Bus 5 (KA-22-B-2207)
+Priority 4: Bus 12 (KA-63-A-3782)
+Priority 5: Bus 13 (KA-63-A-3825)
+Priority 6: Bus 4 (KA-48-7625)
+Priority 7: Bus 7 (KA-27-C-1966)
+Priority 8: Bus 9 (KA-53-A-1799)
+
+This way, if you face any issues, most students can still track their buses.
+
+
+FIREBASE DATABASE STRUCTURE
+----------------------------
+Your data will be stored like this:
+
+busLocations/
+  ├── KA-63-A-2501/
+  │   ├── latitude: 15.4589
+  │   ├── longitude: 75.0078
+  │   ├── speed: 45.2
+  │   ├── timestamp: 1234567890
+  │   └── busId: "KA-63-A-2501"
+  │
+  ├── KA-63-A-2403/
+  │   ├── latitude: 15.4612
+  │   ├── longitude: 75.0123
+  │   └── ...
+  │
+  └── (other buses...)
+
+
+ANDROID APP INTEGRATION
+------------------------
+The Android app will automatically:
+✓ Read all bus locations from Firebase
+✓ Display each bus on the map
+✓ Show bus registration number
+✓ Update location every 5 seconds
+✓ Allow students to select and track specific buses
+
+No changes needed in the app - it will detect all buses automatically!
+
+
+POWER SUPPLY OPTIONS
+---------------------
+
+Option 1: USB Power Bank (Testing/Temporary)
+- Cost: ₹500-1000 per power bank
+- Runtime: 2-3 days per charge
+- Pros: Easy, portable, no wiring
+- Cons: Needs regular charging
+
+Option 2: 12V Car USB Adapter (Recommended)
+- Cost: ₹200-300 per adapter
+- Runtime: Unlimited (powered by bus)
+- Pros: No charging needed, reliable
+- Cons: Needs cigarette lighter socket
+
+Option 3: Direct Wiring (Permanent)
+- Cost: ₹300-500 per converter
+- Runtime: Unlimited
+- Pros: Most reliable, hidden installation
+- Cons: Requires electrician, permanent
+
+
+MOUNTING LOCATIONS IN BUS
+--------------------------
+
+GPS Module (NEO-6M):
+✓ Near windshield (best GPS signal)
+✓ Dashboard top
+✓ Behind rearview mirror
+✗ Under metal roof (blocks signal)
+✗ Inside glove box (no signal)
+
+ESP32 Board:
+✓ Dashboard
+✓ Under driver seat (with power bank)
+✓ Near cigarette lighter (with adapter)
+✗ Engine compartment (too hot)
+
+
+TROUBLESHOOTING BY BUS
+-----------------------
+
+If a specific bus isn't showing:
+1. Check Serial Monitor - is it sending data?
+2. Check Firebase - is data appearing?
+3. Check WiFi - is bus in WiFi range?
+4. Check GPS - is antenna visible to sky?
+5. Check power - is ESP32 powered on?
+
+
+MAINTENANCE SCHEDULE
+--------------------
+
+Daily:
+- Check if all buses are showing on app
+- Verify location updates are working
+
+Weekly:
+- Check power connections
+- Clean GPS antenna if dusty
+
+Monthly:
+- Check WiFi credentials still valid
+- Update firmware if needed
+
+
+BACKUP PLAN
+-----------
+
+If one tracker fails:
+1. Remove from bus
+2. Test with Serial Monitor
+3. Fix or replace
+4. Meanwhile, use phone GPS for that bus
+
+Keep 1-2 spare ESP32+GPS sets ready!
+
+
+COST BREAKDOWN (Per Bus)
+-------------------------
+ESP32 Board:        ₹300-500
+NEO-6M GPS:         ₹300-400
+Breadboard:         ₹50-100
+Jumper Wires:       ₹50
+USB Cable:          ₹100
+Power Adapter:      ₹200-300
+-----------------------------------
+Total per bus:      ₹1000-1750
+
+For 8 buses:        ₹8000-14000
+
+
+CONTACT INFO FOR SUPPORT
+-------------------------
+If you need help with any bus:
+- Note the bus registration number
+- Check Serial Monitor output
+- Take screenshot of error
+- Check Firebase database
+
+
+NEXT STEPS
+----------
+1. ✓ Buy hardware (DONE)
+2. ✓ Install Arduino IDE (DONE)
+3. ✓ Get bus numbers (DONE)
+4. → Wire first ESP32 + GPS
+5. → Configure for Bus 1 (KA-63-A-2501)
+6. → Test outdoors
+7. → Install in Bus 1
+8. → Repeat for other 7 buses
+9. → Monitor all buses on app
+10. → Celebrate! 🎉

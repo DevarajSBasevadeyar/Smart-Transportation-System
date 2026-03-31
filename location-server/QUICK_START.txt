@@ -1,0 +1,47 @@
+╔══════════════════════════════════════════════════════════════╗
+║           LOCATION SERVER - QUICK START                      ║
+╚══════════════════════════════════════════════════════════════╝
+
+🚀 TO START SERVER:
+
+   1. Double-click: START_SERVER.bat
+   2. Wait for "Ready to track buses!" message
+   3. Keep window open while tracking
+
+═══════════════════════════════════════════════════════════════
+
+✅ SERVER RUNNING WHEN YOU SEE:
+
+   🚀 Server running on http://localhost:3000
+   ✅ Ready to track buses!
+
+═══════════════════════════════════════════════════════════════
+
+🔗 API ENDPOINTS:
+
+   POST http://localhost:3000/api/location/update
+   - Android app sends GPS data here
+
+   GET http://localhost:3000/api/location/all
+   - Web dashboard fetches all bus locations
+
+   GET http://localhost:3000/api/health
+   - Check if server is running
+
+═══════════════════════════════════════════════════════════════
+
+🛑 TO STOP SERVER:
+
+   Press Ctrl + C in the server window
+
+═══════════════════════════════════════════════════════════════
+
+💡 FIRST TIME SETUP:
+
+   If you see "Node.js is not installed":
+   1. Download from: https://nodejs.org/
+   2. Install LTS version
+   3. Restart computer
+   4. Run START_SERVER.bat again
+
+═══════════════════════════════════════════════════════════════

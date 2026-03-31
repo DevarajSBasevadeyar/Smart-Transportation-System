@@ -1,0 +1,302 @@
+================================================================================
+                    ESP32 + NEO-6M GPS WIRING GUIDE
+                    Visual Connection Diagram
+================================================================================
+
+COMPONENTS NEEDED:
+- 1x ESP32 Development Board
+- 1x NEO-6M GPS Module
+- 4x Jumper Wires (Male-to-Female or Male-to-Male)
+- 1x Breadboard (optional)
+- 1x USB Cable
+
+================================================================================
+CONNECTION DIAGRAM
+================================================================================
+
+                    ESP32 BOARD                    NEO-6M GPS MODULE
+                    
+         ┌─────────────────────────┐              ┌──────────────┐
+         │                         │              │              │
+         │    ┌─────────────┐     │              │   ┌──────┐   │
+         │    │             │     │              │   │ GPS  │   │
+         │    │   ESP32     │     │              │   │ CHIP │   │
+         │    │             │     │              │   └──────┘   │
+         │    └─────────────┘     │              │              │
+         │                         │              │              │
+         │  3.3V ●─────────────────┼──────────────┼───● VCC      │
+         │       │                 │     RED      │              │
+         │                         │              │              │
+         │  GND  ●─────────────────┼──────────────┼───● GND      │
+         │       │                 │    BLACK     │              │
+         │                         │              │              │
+         │  G16  ●─────────────────┼──────────────┼───● TX       │
+         │ (RX2) │                 │   YELLOW     │              │
+         │                         │              │              │
+         │  G17  ●─────────────────┼──────────────┼───● RX       │
+         │ (TX2) │                 │    GREEN     │              │
+         │                         │              │              │
+         │                         │              │              │
+         │  USB  ●─────────────────┼──── To Computer             │
+         │       │                 │                             │
+         └───────┴─────────────────┘              └──────────────┘
+
+================================================================================
+STEP-BY-STEP WIRING
+================================================================================
+
+STEP 1: Identify the Pins on NEO-6M GPS Module
+────────────────────────────────────────────────
+
+Look at your GPS module. It should have 4 pins labeled:
+   
+   ┌─────────────────┐
+   │   NEO-6M GPS    │
+   │   ┌─────────┐   │
+   │   │ Antenna │   │
+   │   └─────────┘   │
+   │                 │
+   │  VCC GND TX RX  │  ← These are the pins
+   │   ●   ●   ●  ●  │
+   └─────────────────┘
+
+VCC = Power (Red wire)
+GND = Ground (Black wire)
+TX  = Transmit (Yellow/White wire)
+RX  = Receive (Green/Blue wire)
+
+
+STEP 2: Identify the Pins on ESP32
+───────────────────────────────────
+
+Your ESP32 has many pins. Find these specific ones:
+
+   ┌──────────────────────────┐
+   │      ESP32 Board         │
+   │  ┌──────────────────┐    │
+   │  │                  │    │
+   │  │   ESP32 Chip     │    │
+   │  │                  │    │
+   │  └──────────────────┘    │
+   │                          │
+   │  3V3 ●  (3.3V Power)     │ ← Find this
+   │  GND ●  (Ground)         │ ← Find this
+   │  ...                     │
+   │  G16 ●  (GPIO 16 / RX2)  │ ← Find this
+   │  G17 ●  (GPIO 17 / TX2)  │ ← Find this
+   │  ...                     │
+   │  USB ▬▬▬ (USB Port)      │
+   └──────────────────────────┘
+
+
+STEP 3: Make the Connections
+─────────────────────────────
+
+CONNECTION 1: Power
+GPS VCC (Red) → ESP32 3.3V
+   
+   GPS Module              ESP32
+   ┌────────┐             ┌────────┐
+   │  VCC ●─┼─────────────┼─● 3.3V │
+   └────────┘   RED WIRE  └────────┘
+
+⚠️ IMPORTANT: Use 3.3V, NOT 5V!
+   5V will damage the GPS module!
+
+
+CONNECTION 2: Ground
+GPS GND (Black) → ESP32 GND
+
+   GPS Module              ESP32
+   ┌────────┐             ┌────────┐
+   │  GND ●─┼─────────────┼─● GND  │
+   └────────┘  BLACK WIRE └────────┘
+
+
+CONNECTION 3: GPS TX to ESP32 RX
+GPS TX (Yellow) → ESP32 GPIO 16 (RX2)
+
+   GPS Module              ESP32
+   ┌────────┐             ┌────────┐
+   │  TX  ●─┼─────────────┼─● G16  │
+   └────────┘ YELLOW WIRE └────────┘
+
+Note: TX (Transmit) on GPS goes to RX (Receive) on ESP32
+
+
+CONNECTION 4: GPS RX to ESP32 TX
+GPS RX (Green) → ESP32 GPIO 17 (TX2)
+
+   GPS Module              ESP32
+   ┌────────┐             ┌────────┐
+   │  RX  ●─┼─────────────┼─● G17  │
+   └────────┘  GREEN WIRE └────────┘
+
+Note: RX (Receive) on GPS goes to TX (Transmit) on ESP32
+
+
+STEP 4: Connect USB Cable
+──────────────────────────
+
+ESP32 USB Port → Computer USB Port
+
+   ESP32                  Computer
+   ┌────────┐            ┌─────────┐
+   │  USB ▬─┼────────────┼─● USB   │
+   └────────┘            └─────────┘
+
+================================================================================
+COMPLETE WIRING TABLE
+================================================================================
+
+┌─────────────────┬──────────────┬─────────────────┬──────────────┐
+│  GPS Module Pin │  Wire Color  │  ESP32 Pin      │  Pin Number  │
+├─────────────────┼──────────────┼─────────────────┼──────────────┤
+│  VCC            │  Red         │  3.3V           │  3V3         │
+│  GND            │  Black       │  GND            │  GND         │
+│  TX             │  Yellow      │  GPIO 16 (RX2)  │  G16 / D16   │
+│  RX             │  Green       │  GPIO 17 (TX2)  │  G17 / D17   │
+└─────────────────┴──────────────┴─────────────────┴──────────────┘
+
+================================================================================
+VERIFICATION CHECKLIST
+================================================================================
+
+Before powering on, verify:
+
+□ VCC connected to 3.3V (NOT 5V!)
+□ GND connected to GND
+□ GPS TX connected to ESP32 GPIO 16
+□ GPS RX connected to ESP32 GPIO 17
+□ All connections are firm and secure
+□ No wires are touching each other
+□ GPS antenna is facing up
+□ USB cable is data-capable (not charge-only)
+
+================================================================================
+COMMON MISTAKES TO AVOID
+================================================================================
+
+❌ WRONG: Connecting VCC to 5V
+✓ RIGHT: Connect VCC to 3.3V
+
+❌ WRONG: TX to TX, RX to RX
+✓ RIGHT: TX to RX, RX to TX (crossover)
+
+❌ WRONG: Using GPIO 1 and 3 (Serial 0)
+✓ RIGHT: Using GPIO 16 and 17 (Serial 2)
+
+❌ WRONG: Loose connections
+✓ RIGHT: Firm, secure connections
+
+❌ WRONG: Testing indoors
+✓ RIGHT: Test outdoors for GPS signal
+
+================================================================================
+PHYSICAL LAYOUT EXAMPLE
+================================================================================
+
+If using a breadboard:
+
+    Breadboard
+    ┌─────────────────────────────────────┐
+    │  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─  │
+    │  + + + + + + + + + + + + + + + + +  │
+    │                                     │
+    │     ┌──────────────┐                │
+    │     │  NEO-6M GPS  │                │
+    │     │              │                │
+    │     │  V G T R     │                │
+    │     │  C N X X     │                │
+    │     │  C D          │                │
+    │     └──┬─┬─┬─┬─────┘                │
+    │        │ │ │ │                      │
+    │  ─ ─ ─ ● ● ● ● ─ ─ ─ ─ ─ ─ ─ ─ ─  │
+    │  + + + + + + + + + + + + + + + + +  │
+    │        │ │ │ │                      │
+    │        │ │ │ └──────────┐           │
+    │        │ │ └──────────┐ │           │
+    │        │ └──────────┐ │ │           │
+    │        └──────────┐ │ │ │           │
+    └───────────────────┼─┼─┼─┼───────────┘
+                        │ │ │ │
+                        │ │ │ │
+         ┌──────────────┼─┼─┼─┼──────────┐
+         │              │ │ │ │          │
+         │   ESP32      │ │ │ │          │
+         │              │ │ │ │          │
+         │   3.3V ●─────┘ │ │ │          │
+         │   GND  ●───────┘ │ │          │
+         │   G16  ●─────────┘ │          │
+         │   G17  ●───────────┘          │
+         │                               │
+         │   USB ▬▬▬ To Computer         │
+         └───────────────────────────────┘
+
+================================================================================
+TESTING THE CONNECTIONS
+================================================================================
+
+After wiring, before uploading code:
+
+1. Connect USB to computer
+2. Check if ESP32 LED lights up
+3. If LED doesn't light: Check USB cable and connections
+4. GPS module LED should blink (if it has one)
+5. No smoke or burning smell (if yes, disconnect immediately!)
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+Once wiring is complete:
+
+1. Open Arduino IDE
+2. Open: esp32_gps_tracker.ino
+3. Configure WiFi credentials
+4. Upload code to ESP32
+5. Open Serial Monitor
+6. Take device outdoors
+7. Wait for GPS fix
+8. Check Firebase for data
+
+See: UPLOAD_CHECKLIST.txt for detailed upload instructions
+
+================================================================================
+TROUBLESHOOTING WIRING ISSUES
+================================================================================
+
+PROBLEM: ESP32 not powering on
+CHECK: USB cable (try different cable), USB port
+
+PROBLEM: GPS not getting signal
+CHECK: GPS antenna facing up, device outdoors, wait 1-2 minutes
+
+PROBLEM: No data in Serial Monitor
+CHECK: Baud rate set to 115200, correct COM port selected
+
+PROBLEM: "GPS not found" error
+CHECK: TX/RX connections (should be crossed), GPIO 16 and 17
+
+PROBLEM: ESP32 gets hot
+CHECK: No short circuits, VCC not connected to 5V
+
+================================================================================
+SAFETY NOTES
+================================================================================
+
+⚠️ Always use 3.3V for GPS module (NOT 5V)
+⚠️ Disconnect power before changing wiring
+⚠️ Check for short circuits before powering on
+⚠️ Use proper insulation for permanent installations
+⚠️ Keep away from water (unless using waterproof enclosure)
+
+================================================================================
+                        WIRING COMPLETE!
+================================================================================
+
+Once all connections are made and verified, you're ready to upload code!
+
+Proceed to: UPLOAD_CHECKLIST.txt
+
+Good luck! 🔌

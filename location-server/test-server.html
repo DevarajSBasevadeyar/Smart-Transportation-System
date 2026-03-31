@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Location Server</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2196F3; }
+        h2 { color: #333; margin-top: 0; }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #1976D2; }
+        .status { 
+            padding: 10px; 
+            border-radius: 5px; 
+            margin: 10px 0;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Location Server Test Page</h1>
+    
+    <div class="card">
+        <h2>1. Check Server Status</h2>
+        <button onclick="checkHealth()">Test Server Connection</button>
+        <div id="healthStatus"></div>
+    </div>
+    
+    <div class="card">
+        <h2>2. Send Test Location</h2>
+        <p>Simulate sending GPS data from phone:</p>
+        <button onclick="sendTestLocation()">Send Test GPS Data</button>
+        <div id="sendStatus"></div>
+    </div>
+    
+    <div class="card">
+        <h2>3. View All Locations</h2>
+        <button onclick="getAllLocations()">Fetch All Bus Locations</button>
+        <div id="locationsStatus"></div>
+        <pre id="locationsData"></pre>
+    </div>
+
+    <script>
+        const SERVER_URL = 'http://localhost:3000';
+
+        async function checkHealth() {
+            const statusDiv = document.getElementById('healthStatus');
+            try {
+                const response = await fetch(`${SERVER_URL}/api/health`);
+                const data = await response.json();
+                statusDiv.innerHTML = `
+                    <div class="status success">
+                        ✅ Server is running!<br>
+                        Active buses: ${data.activeBuses}<br>
+                        Time: ${data.timestamp}
+                    </div>
+                `;
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <div class="status error">
+                        ❌ Cannot connect to server!<br>
+                        Make sure START_SERVER.bat is running.
+                    </div>
+                `;
+            }
+        }
+
+        async function sendTestLocation() {
+            const statusDiv = document.getElementById('sendStatus');
+            try {
+                const testData = {
+                    busId: 'KA-25-B101',
+                    lat: 15.3647 + (Math.random() * 0.01),
+                    lng: 75.1240 + (Math.random() * 0.01),
+                    speed: 35 + (Math.random() * 20),
+                    timestamp: Date.now()
+                };
+
+                const response = await fetch(`${SERVER_URL}/api/location/update`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testData)
+                });
+
+                const result = await response.json();
+                statusDiv.innerHTML = `
+                    <div class="status success">
+                        ✅ Location sent successfully!<br>
+                        Bus: ${testData.busId}<br>
+                        GPS: ${testData.lat.toFixed(6)}, ${testData.lng.toFixed(6)}<br>
+                        Speed: ${testData.speed.toFixed(1)} km/h
+                    </div>
+                `;
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <div class="status error">
+                        ❌ Failed to send location!<br>
+                        Error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        async function getAllLocations() {
+            const statusDiv = document.getElementById('locationsStatus');
+            const dataDiv = document.getElementById('locationsData');
+            try {
+                const response = await fetch(`${SERVER_URL}/api/location/all`);
+                const data = await response.json();
+                
+                if (data.buses.length > 0) {
+                    statusDiv.innerHTML = `
+                        <div class="status success">
+                            ✅ Found ${data.buses.length} active bus(es)
+                        </div>
+                    `;
+                    dataDiv.textContent = JSON.stringify(data, null, 2);
+                } else {
+                    statusDiv.innerHTML = `
+                        <div class="status info">
+                            ℹ️ No buses currently tracking
+                        </div>
+                    `;
+                    dataDiv.textContent = 'No data';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <div class="status error">
+                        ❌ Failed to fetch locations!<br>
+                        Error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // Auto-check on load
+        window.onload = () => {
+            checkHealth();
+        };
+    </script>
+</body>
+</html>

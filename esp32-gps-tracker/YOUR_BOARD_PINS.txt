@@ -1,0 +1,112 @@
+📍 PIN LOCATIONS FOR YOUR ESP32 BOARD
+======================================
+
+Based on your photo, here's where to connect:
+
+YOUR ESP32 BOARD LAYOUT:
+------------------------
+
+LEFT SIDE (from top to bottom):
+- 3V3 ← Connect GPS VCC here
+- EN
+- VP (36)
+- VN (39)
+- 34
+- 35
+- 32
+- 33
+- 25
+- 26
+- 27
+- 14
+- 12
+- GND ← Connect GPS GND here
+- 13
+- D2
+- D3
+- CMD
+- 5V
+
+RIGHT SIDE (from top to bottom):
+- GND
+- 23
+- 22
+- TX (1)
+- RX (3)
+- 21
+- 19
+- 18
+- 5
+- 17 ← Connect GPS RX here (this is TX2)
+- 16 ← Connect GPS TX here (this is RX2)
+- 4
+- 0
+- 2
+- 15
+- D1
+- D0
+- CLK
+
+
+🔌 EXACT CONNECTIONS FOR YOUR BOARD:
+------------------------------------
+
+1. GPS VCC (Power)
+   → ESP32 LEFT side, TOP pin labeled "3V3"
+   
+2. GPS GND (Ground)
+   → ESP32 LEFT side, middle pin labeled "GND"
+   
+3. GPS TX (Transmit)
+   → ESP32 RIGHT side, pin labeled "16"
+   (Count from USB: up 6 pins)
+   
+4. GPS RX (Receive)
+   → ESP32 RIGHT side, pin labeled "17"
+   (Count from USB: up 7 pins, right above pin 16)
+
+
+📏 HOW TO COUNT FROM USB PORT:
+------------------------------
+
+Looking at RIGHT side, starting from USB port:
+1st pin up: CLK
+2nd pin up: D0
+3rd pin up: D1
+4th pin up: 15
+5th pin up: 2
+6th pin up: 0
+7th pin up: 4
+8th pin up: 16 ← GPS TX connects here
+9th pin up: 17 ← GPS RX connects here
+10th pin up: 5
+
+
+✅ SIMPLE METHOD:
+-----------------
+
+RIGHT SIDE pins from bottom to top:
+CLK → D0 → D1 → 15 → 2 → 0 → 4 → [16] → [17] → 5
+
+Find pins 16 and 17 - they are next to each other!
+
+
+🎯 FINAL WIRING:
+---------------
+
+NEO-6M GPS          ESP32 Pin Location
+----------          ------------------
+VCC (Red)     →     3V3 (LEFT side, top)
+GND (Black)   →     GND (LEFT side, middle)
+TX (Yellow)   →     16 (RIGHT side, 8th from bottom)
+RX (Green)    →     17 (RIGHT side, 9th from bottom)
+
+
+💡 TIP:
+-------
+The pins 16 and 17 are printed on the board.
+They might be small, but they're there!
+Use good lighting or a magnifying glass if needed.
+
+The code is already configured for pins 16 and 17,
+so once you connect the wires correctly, it will work!

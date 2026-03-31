@@ -1,0 +1,90 @@
+🔍 HOW TO FIND GPIO16 AND GPIO17 ON YOUR ESP32
+===============================================
+
+Your ESP32 might label these pins differently!
+
+POSSIBLE LABELS FOR GPIO16:
+---------------------------
+Look for ANY of these on your board:
+- "16" (just the number)
+- "GPIO16"
+- "RX2" or "RXD2"
+- "U2RXD"
+- Pin position: RIGHT side, about 2/3 down
+
+POSSIBLE LABELS FOR GPIO17:
+---------------------------
+Look for ANY of these on your board:
+- "17" (just the number)
+- "GPIO17"
+- "TX2" or "TXD2"
+- "U2TXD"
+- Pin position: RIGHT side, just above GPIO16
+
+
+ALTERNATIVE: USE DIFFERENT PINS
+--------------------------------
+If you can't find GPIO16/17, you can use these alternatives:
+
+Option 1: Use GPIO pins 9 and 10
+- GPS TX → ESP32 GPIO9 (might be labeled "RX1" or "9")
+- GPS RX → ESP32 GPIO10 (might be labeled "TX1" or "10")
+- Change code line 58 to: gpsSerial.begin(9600, SERIAL_8N1, 9, 10);
+
+Option 2: Use GPIO pins 13 and 14
+- GPS TX → ESP32 GPIO13 (labeled "13")
+- GPS RX → ESP32 GPIO14 (labeled "14")
+- Change code line 58 to: gpsSerial.begin(9600, SERIAL_8N1, 13, 14);
+
+
+EASIEST SOLUTION: TELL ME YOUR BOARD MODEL
+-------------------------------------------
+Can you see any text on your ESP32 board that says:
+- "ESP32-WROOM"
+- "ESP32-DevKitC"
+- "ESP32-DOIT"
+- "NodeMCU-32S"
+- Any other model name?
+
+Or take a clear photo showing the pin labels and I'll tell you exactly which pins to use!
+
+
+COMMON ESP32 BOARDS PIN LOCATIONS:
+-----------------------------------
+
+ESP32 DevKit V1 / DOIT ESP32:
+- GPIO16: RIGHT side, 6th pin from bottom
+- GPIO17: RIGHT side, 7th pin from bottom
+- Labeled as "16" and "17"
+
+ESP32-WROOM-32:
+- GPIO16: Might be labeled "RX2"
+- GPIO17: Might be labeled "TX2"
+
+NodeMCU-32S:
+- GPIO16: Labeled "D16" or "16"
+- GPIO17: Labeled "D17" or "17"
+
+
+WHAT TO DO NOW:
+---------------
+1. Look at the RIGHT side of your ESP32
+2. Find the USB port (bottom)
+3. Count UP from the USB port
+4. Look for pins labeled with numbers
+5. Find "16" and "17" (or "RX2" and "TX2")
+
+If you still can't find them, list ALL the pin labels you can see on the RIGHT side of your board, and I'll help you identify the correct ones!
+
+
+TEMPORARY WORKAROUND:
+---------------------
+If you want to test quickly, try these commonly available pins:
+
+GPS TX → ESP32 pin labeled "4" (GPIO4)
+GPS RX → ESP32 pin labeled "2" (GPIO2)
+
+Then change line 58 in the code to:
+gpsSerial.begin(9600, SERIAL_8N1, 4, 2);
+
+This will work for testing!

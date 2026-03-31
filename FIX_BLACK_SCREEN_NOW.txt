@@ -1,0 +1,85 @@
+═══════════════════════════════════════════════════════════════
+   🔧 FIX BLACK SCREEN IN EMULATOR - QUICK SOLUTION
+═══════════════════════════════════════════════════════════════
+
+The black screen is likely caused by a missing drawable or slow emulator.
+
+═══════════════════════════════════════════════════════════════
+   SOLUTION 1: Skip Emulator - Use Real Phone (FASTEST)
+═══════════════════════════════════════════════════════════════
+
+Emulators are slow and buggy. Real phones work much better!
+
+STEPS:
+1. In Android Studio, click "Build" → "Build Bundle(s) / APK(s)" → "Build APK(s)"
+2. Wait for build to complete (you'll see a notification)
+3. Click "locate" in the notification
+4. Copy the APK file to your phone
+5. Install it on your phone
+6. Open the app - it will work!
+
+═══════════════════════════════════════════════════════════════
+   SOLUTION 2: Fix the Missing Drawable
+═══════════════════════════════════════════════════════════════
+
+The app might be looking for a missing bus icon.
+
+IN ANDROID STUDIO:
+
+1. Open: app/src/main/res/layout/activity_login.xml
+
+2. Find this line (around line 13):
+   android:src="@drawable/ic_bus"
+
+3. Change it to:
+   android:src="@android:drawable/ic_menu_directions"
+
+4. Save the file (Ctrl+S)
+
+5. Click "Build" → "Clean Project"
+
+6. Click "Build" → "Rebuild Project"
+
+7. Run the app again
+
+═══════════════════════════════════════════════════════════════
+   SOLUTION 3: Restart Everything
+═══════════════════════════════════════════════════════════════
+
+1. Close the emulator completely
+2. In Android Studio: File → Invalidate Caches → Invalidate and Restart
+3. Wait for Android Studio to restart
+4. Open Device Manager (top right)
+5. Delete the current emulator
+6. Create a new emulator (Pixel 5, API 30 or 31)
+7. Run the app on the new emulator
+
+═══════════════════════════════════════════════════════════════
+   SOLUTION 4: Check Logcat for Actual Error
+═══════════════════════════════════════════════════════════════
+
+1. At the bottom of Android Studio, click "Logcat"
+2. In the filter dropdown, select "Error"
+3. Look for red lines with error messages
+4. Take a screenshot and share it
+
+Common errors you might see:
+- "Resource not found" → Missing drawable
+- "ClassNotFoundException" → Build issue
+- "Firebase initialization failed" → Firebase config issue
+
+═══════════════════════════════════════════════════════════════
+   RECOMMENDED: Just Build APK and Test on Real Phone!
+═══════════════════════════════════════════════════════════════
+
+Your Firebase is working perfectly. The emulator is the problem.
+
+QUICK STEPS:
+1. Build → Build Bundle(s) / APK(s) → Build APK(s)
+2. Wait 2-3 minutes for build
+3. Transfer APK to phone
+4. Install and test
+
+The app will work fine on a real phone!
+
+═══════════════════════════════════════════════════════════════

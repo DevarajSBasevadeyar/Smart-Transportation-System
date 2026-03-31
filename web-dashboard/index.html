@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College Transport - Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .header {
+            background: #2196F3;
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .container {
+            display: flex;
+            height: calc(100vh - 80px);
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+        }
+        
+        .bus-card {
+            background: #f9f9f9;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .bus-card:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+        
+        .bus-card.active {
+            background: #e3f2fd;
+            border-left-color: #FF9800;
+        }
+        
+        .bus-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2196F3;
+            margin-bottom: 8px;
+        }
+        
+        .bus-info {
+            font-size: 13px;
+            color: #666;
+            margin: 4px 0;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        
+        .status.active {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .status.inactive {
+            background: #ccc;
+            color: #666;
+        }
+        
+        #map {
+            flex: 1;
+            height: 100%;
+        }
+        
+        .no-buses {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚌 Smart College Transport - Admin Dashboard</h1>
+        <p>Real-Time Bus Tracking System | Live Location Monitoring</p>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <h3 style="margin-bottom: 20px; color: #333;">Active Buses</h3>
+            <div id="busList">
+                <div class="no-buses">
+                    <p>📡 Waiting for buses to start tracking...</p>
+                    <p style="font-size: 12px; margin-top: 10px;">Buses will appear here when drivers start GPS tracking</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="map"></div>
+    </div>
+
+    <script>
+        let map;
+        let markers = {};
+        let selectedBus = null;
+        
+        // Initialize Google Map
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: { lat: 15.3647, lng: 75.1240 }, // Lingarajnagar, Hubballi
+                zoom: 13,
+                mapTypeControl: true,
+                streetViewControl: false
+            });
+            
+            // Start polling for bus locations
+            setInterval(updateBusLocations, 3000); // Update every 3 seconds
+        }
+        
+        // Simulate getting bus data (in real app, this would call your backend)
+        function updateBusLocations() {
+            // This simulates the data from your Android app
+            // In production, this would fetch from Firebase or your backend
+            const buses = getBusData();
+            
+            updateBusList(buses);
+            updateMapMarkers(buses);
+        }
+        
+        // Simulate bus data (replace with actual API call)
+        let simulationStep = 0;
+        function getBusData() {
+            simulationStep++;
+            const baseTime = Date.now();
+            
+            return [
+                {
+                    busNo: 'KA-25-B101',
+                    lat: 15.3647 + (simulationStep * 0.0002),
+                    lng: 75.1240 + (simulationStep * 0.0002),
+                    speed: 35 + Math.random() * 20,
+                    route: 'AGM College → Hubli',
+                    lastUpdate: baseTime,
+                    status: 'active'
+                }
+            ];
+        }
+        
+        function updateBusList(buses) {
+            const busList = document.getElementById('busList');
+            
+            if (buses.length === 0) {
+                busList.innerHTML = '<div class="no-buses"><p>📡 No active buses</p></div>';
+                return;
+            }
+            
+            busList.innerHTML = buses.map(bus => `
+                <div class="bus-card ${selectedBus === bus.busNo ? 'active' : ''}" onclick="selectBus('${bus.busNo}', ${bus.lat}, ${bus.lng})">
+                    <div class="bus-number">🚌 ${bus.busNo}</div>
+                    <div class="bus-info">📍 ${bus.route}</div>
+                    <div class="bus-info">⚡ Speed: ${bus.speed.toFixed(1)} km/h</div>
+                    <div class="bus-info">🕐 ${getTimeAgo(bus.lastUpdate)}</div>
+                    <span class="status ${bus.status}">${bus.status.toUpperCase()}</span>
+                </div>
+            `).join('');
+        }
+        
+        function updateMapMarkers(buses) {
+            buses.forEach(bus => {
+                const position = { lat: bus.lat, lng: bus.lng };
+                
+                if (markers[bus.busNo]) {
+                    // Update existing marker
+                    markers[bus.busNo].setPosition(position);
+                } else {
+                    // Create new marker
+                    markers[bus.busNo] = new google.maps.Marker({
+                        position: position,
+                        map: map,
+                        title: bus.busNo,
+                        icon: {
+                            path: google.maps.SymbolPath.CIRCLE,
+                            scale: 10,
+                            fillColor: '#2196F3',
+                            fillOpacity: 1,
+                            strokeColor: 'white',
+                            strokeWeight: 2
+                        },
+                        label: {
+                            text: bus.busNo.split('-')[2],
+                            color: 'white',
+                            fontSize: '12px',
+                            fontWeight: 'bold'
+                        }
+                    });
+                    
+                    // Add info window
+                    const infoWindow = new google.maps.InfoWindow({
+                        content: `
+                            <div style="padding: 10px;">
+                                <h3 style="margin: 0 0 10px 0; color: #2196F3;">🚌 ${bus.busNo}</h3>
+                                <p style="margin: 5px 0;"><strong>Route:</strong> ${bus.route}</p>
+                                <p style="margin: 5px 0;"><strong>Speed:</strong> ${bus.speed.toFixed(1)} km/h</p>
+                                <p style="margin: 5px 0;"><strong>Status:</strong> ${bus.status}</p>
+                            </div>
+                        `
+                    });
+                    
+                    markers[bus.busNo].addListener('click', () => {
+                        infoWindow.open(map, markers[bus.busNo]);
+                    });
+                }
+            });
+        }
+        
+        function selectBus(busNo, lat, lng) {
+            selectedBus = busNo;
+            map.panTo({ lat, lng });
+            map.setZoom(16);
+            
+            if (markers[busNo]) {
+                google.maps.event.trigger(markers[busNo], 'click');
+            }
+        }
+        
+        function getTimeAgo(timestamp) {
+            const seconds = Math.floor((Date.now() - timestamp) / 1000);
+            if (seconds < 10) return 'Just now';
+            if (seconds < 60) return `${seconds}s ago`;
+            return `${Math.floor(seconds / 60)}m ago`;
+        }
+    </script>
+    
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCHynWokm8DRlXWMIbvKRRZOtf2cy30tdg&callback=initMap">
+    </script>
+</body>
+</html>

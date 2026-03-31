@@ -1,0 +1,42 @@
+[
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/item_bus.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/item_bus.xml"
+    },
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/activity_user_dashboard.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/activity_user_dashboard.xml"
+    },
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/activity_driver_tracking.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/activity_driver_tracking.xml"
+    },
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/item_route_management.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/item_route_management.xml"
+    },
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/item_alert.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/item_alert.xml"
+    },
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/dialog_add_route.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/dialog_add_route.xml"
+    },
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/activity_login.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/activity_live_tracking.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/activity_live_tracking.xml"
+    },
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/activity_admin_dashboard.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/activity_admin_dashboard.xml"
+    },
+    {
+        "merged": "com.college.smarttransport.app-mergeDebugResources-57:/layout/activity_operations_alerts.xml",
+        "source": "com.college.smarttransport.app-main-60:/layout/activity_operations_alerts.xml"
+    }
+]

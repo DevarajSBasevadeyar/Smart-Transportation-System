@@ -1,0 +1,95 @@
+🔌 SIMPLE WIRING GUIDE - 4 WIRES ONLY
+======================================
+
+YOUR ESP32 BOARD HAS 2 ROWS OF PINS:
+- LEFT ROW (when USB faces you)
+- RIGHT ROW (when USB faces you)
+
+
+STEP-BY-STEP WIRING:
+-------------------
+
+WIRE 1: POWER (RED)
+-------------------
+NEO-6M VCC → ESP32 3.3V
+
+Find on ESP32:
+- Look at LEFT row
+- Find the FIRST pin at the top
+- Label says "3V3" or "3.3V"
+- Connect RED wire here
+
+
+WIRE 2: GROUND (BLACK)
+----------------------
+NEO-6M GND → ESP32 GND
+
+Find on ESP32:
+- Look at LEFT row
+- Find pin labeled "GND" (about middle)
+- OR look at RIGHT row, top pin also says "GND"
+- Connect BLACK wire here
+
+
+WIRE 3: GPS TX (YELLOW)
+------------------------
+NEO-6M TX → ESP32 GPIO16
+
+Find on ESP32:
+- Look at RIGHT row
+- Find pin labeled "16" or "GPIO16"
+- It's about 2/3 down from top
+- Connect YELLOW wire here
+
+
+WIRE 4: GPS RX (GREEN)
+-----------------------
+NEO-6M RX → ESP32 GPIO17
+
+Find on ESP32:
+- Look at RIGHT row
+- Find pin labeled "17" or "GPIO17"
+- It's RIGHT ABOVE GPIO16
+- Connect GREEN wire here
+
+
+QUICK CHECKLIST:
+---------------
+□ RED wire: GPS VCC → ESP32 3.3V (left side, top)
+□ BLACK wire: GPS GND → ESP32 GND (left side, middle)
+□ YELLOW wire: GPS TX → ESP32 16 (right side)
+□ GREEN wire: GPS RX → ESP32 17 (right side)
+
+
+VISUAL:
+------
+
+        ESP32 BOARD
+        -----------
+LEFT                    RIGHT
+----                    -----
+3V3 ●←RED              ● GND
+EN ●                   ● 23
+... ●                  ● 22
+... ●                  ● TX0
+... ●                  ● RX0
+... ●                  ● 21
+... ●                  ● 19
+... ●                  ● 18
+... ●                  ● 5
+GND ●←BLACK            ● 17 ←GREEN
+... ●                  ● 16 ←YELLOW
+... ●                  ● 4
+... ●                  ● 0
+                       ● 2
+        [USB]
+
+
+THAT'S IT! ONLY 4 WIRES!
+------------------------
+
+After wiring:
+1. Double-check all 4 connections
+2. Make sure no wires are loose
+3. Verify 3.3V, NOT 5V
+4. Ready to upload code!

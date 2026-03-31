@@ -1,3 +1,0 @@
-com.college.smarttransport.test
-style WhiteBackgroundDialogTheme
-style WhiteBackgroundTheme

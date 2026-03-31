@@ -1,6 +1,0 @@
-com.college.smarttransport.test.app-core-1.5.0-0 C:\Users\Devaraj S B\.gradle\caches\transforms-3\9cae5db9fd07ca2730dfa19d75efd9b3\transformed\core-1.5.0\res
-com.college.smarttransport.test.app-annotation-experimental-1.3.0-1 C:\Users\Devaraj S B\.gradle\caches\transforms-3\a13b11a51cf53381e947178d71ea9382\transformed\annotation-experimental-1.3.0\res
-com.college.smarttransport.test.app-androidTest-2 C:\Users\Devaraj S B\Pictures\SmartTransportationSystem\SmartCollegeTransport\app\build\generated\res\resValues\androidTest\debug
-com.college.smarttransport.test.app-mergeDebugAndroidTestResources-3 C:\Users\Devaraj S B\Pictures\SmartTransportationSystem\SmartCollegeTransport\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
-com.college.smarttransport.test.app-mergeDebugAndroidTestResources-4 C:\Users\Devaraj S B\Pictures\SmartTransportationSystem\SmartCollegeTransport\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
-com.college.smarttransport.test.app-merged_res-5 C:\Users\Devaraj S B\Pictures\SmartTransportationSystem\SmartCollegeTransport\app\build\intermediates\merged_res\debugAndroidTest
